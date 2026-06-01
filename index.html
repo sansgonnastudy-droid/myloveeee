@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: #0d0a0e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .petals-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    width: 10px;
+    height: 14px;
+    background: radial-gradient(ellipse, #c8506a, #8b1a30);
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: #1a1018;
+    border: 1px solid #3a2030;
+    border-radius: 20px;
+    padding: 56px 52px 48px;
+    max-width: 480px;
+    width: 92vw;
+    text-align: center;
+    box-shadow: 0 0 80px rgba(180, 60, 90, 0.15);
+    transition: all 0.6s ease;
+  }
+
+  .heart-icon {
+    font-size: 42px;
+    animation: heartbeat 1.6s ease-in-out infinite;
+    display: block;
+    margin-bottom: 28px;
+    line-height: 1;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.18); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.12); }
+    56%       { transform: scale(1); }
+  }
+
+  .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #f0dde5;
+    line-height: 1.45;
+    margin-bottom: 40px;
+    letter-spacing: 0.01em;
+  }
+
+  .question em {
+    color: #e0778a;
+    font-style: italic;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .btn-yes {
+    background: #c8506a;
+    color: #fff;
+  }
+
+  .btn-yes:hover {
+    background: #d9607a;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(200, 80, 106, 0.45);
+  }
+
+  .btn-no {
+    background: transparent;
+    color: #9a7a86;
+    border: 1px solid #3a2030;
+  }
+
+  .btn-no:hover {
+    border-color: #7a4055;
+    color: #c09aaa;
+    transform: translateY(-3px);
+  }
+
+  .response {
+    display: none;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .response-icon {
+    font-size: 50px;
+    display: block;
+    margin-bottom: 24px;
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+
+  .response-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #f0dde5;
+    line-height: 1.4;
+  }
+
+  .response-text.love {
+    color: #e87a94;
+  }
+
+  .response-subtext {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: #7a5a68;
+    margin-top: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .reset-btn {
+    margin-top: 32px;
+    background: none;
+    border: none;
+    color: #5a3848;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+
+  .reset-btn:hover { color: #9a6878; }
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petals"></div>
+
+<div class="card" id="card">
+
+  <div id="main-view">
+    <span class="heart-icon">🌹</span>
+    <p class="question">I'm <em>sorry</em> — would you accept my apology?</p>
+    <div class="buttons">
+      <button class="btn btn-yes" onclick="respond('yes')">Yes ♡</button>
+      <button class="btn btn-no" onclick="respond('no')">No</button>
+    </div>
+  </div>
+
+  <div class="response" id="response-view">
+    <span class="response-icon" id="resp-icon"></span>
+    <p class="response-text" id="resp-text"></p>
+    <p class="response-subtext" id="resp-sub"></p>
+    <button class="reset-btn" onclick="reset()">← go back</button>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    const bg = document.getElementById('petals');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width = (8 + Math.random() * 8) + 'px';
+      p.style.height = (11 + Math.random() * 10) + 'px';
+      p.style.animationDuration = (6 + Math.random() * 9) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.opacity = 0.4 + Math.random() * 0.4;
+      bg.appendChild(p);
+    }
+  })();
+
+  function respond(choice) {
+    const main = document.getElementById('main-view');
+    const resp = document.getElementById('response-view');
+    const icon = document.getElementById('resp-icon');
+    const text = document.getElementById('resp-text');
+    const sub  = document.getElementById('resp-sub');
+
+    main.style.display = 'none';
+
+    if (choice === 'yes') {
+      icon.textContent = '💗';
+      text.textContent = 'I love you.';
+      text.className = 'response-text love';
+      sub.textContent  = 'always & forever';
+    } else {
+      icon.textContent = '🥺';
+      text.textContent = 'Please accept my apology — you mean the world to me.';
+      text.className = 'response-text';
+      sub.textContent = 'I mean every word.';
+    }
+
+    resp.style.display = 'block';
+  }
+
+  function reset() {
+    document.getElementById('main-view').style.display = 'block';
+    const resp = document.getElementById('response-view');
+    resp.style.display = 'none';
+    resp.style.animation = 'none';
+    void resp.offsetWidth;
+    resp.style.animation = '';
+  }
+</script>
+
+</body>
+</html>
